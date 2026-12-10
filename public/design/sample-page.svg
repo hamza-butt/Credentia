@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="1684" viewBox="0 0 595 842">
+  <rect width="595" height="842" fill="#fffdf8"/>
+  <rect x="28" y="28" width="539" height="786" fill="none" stroke="#e3e7ee" stroke-width="1.5"/>
+  <rect x="34" y="34" width="527" height="774" fill="none" stroke="#e3e7ee" stroke-width="0.6"/>
+  <text x="297.5" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#56606e">POLITEHNICA UNIVERSITY OF TIMIȘOARA</text>
+  <text x="297.5" y="250" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#0f1b2d">Master of Science</text>
+  <text x="297.5" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#56606e">Software Engineering</text>
+  <text x="297.5" y="380" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#56606e">awarded to</text>
+  <text x="297.5" y="420" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="28" fill="#0f1b2d">Anna Schmidt</text>
+  <rect x="150" y="480" width="295" height="5" rx="2.5" fill="#eef0f3"/>
+  <rect x="180" y="496" width="235" height="5" rx="2.5" fill="#eef0f3"/>
+  <line x1="90" y1="660" x2="230" y2="660" stroke="#56606e" stroke-width="0.6"/>
+  <text x="160" y="678" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#56606e">Rector</text>
+  <line x1="365" y1="660" x2="505" y2="660" stroke="#56606e" stroke-width="0.6"/>
+  <text x="435" y="678" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#56606e">3 July 2026</text>
+  <rect x="34" y="770" width="527" height="38" fill="#e6f7f1"/>
+  <text x="50" y="793" font-family="monospace" font-size="9" fill="#087f5b">Verified by CREDENTIA · issued by Politehnica University of Timișoara · CRED-UPT-MSC-2026-0087</text>
+</svg>

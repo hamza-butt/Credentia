@@ -1,0 +1,44 @@
+/* CREDENTIA design tokens (SPEC 7a). The only source of colour, type, radius and shadow values.
+   globals.css maps these into the Tailwind theme and the shadcn variables. */
+:root {
+  /* Colour: neutrals */
+  --ink: #0f1b2d;
+  --slate: #56606e;
+  --line: #e3e7ee;
+  --canvas: #f6f7fa;
+  --surface: #ffffff;
+  --paper: #fffdf8;
+  --backdrop: #e9ecf1; /* viewer backdrop behind document pages */
+
+  /* Colour: brand */
+  --brand: #087f5b;
+  --brand-hover: #066b4c;
+  --brand-tint: #e6f7f1;
+
+  /* Colour: status (text on tint, all >= 4.5:1) */
+  --verified: #1e7b3a;
+  --verified-tint: #e8f7ec;
+  --not-genuine: #b42318;
+  --not-genuine-tint: #fdecea;
+  --revoked: #b54708;
+  --revoked-tint: #fef3e2;
+  --expired: #4a5563;
+  --expired-tint: #eef0f3;
+
+  /* Radius */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-hero: 24px;
+
+  /* The single shadow level, for raised cards and pages in the viewer */
+  --shadow-raised: 0 1px 2px rgb(15 27 45 / 0.04), 0 12px 32px -16px rgb(15 27 45 / 0.18);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Layout */
+  --content-max: 1120px;
+}

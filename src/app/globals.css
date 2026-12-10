@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Only tokens: the default Tailwind palette, type scale and shadows are removed. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --shadow-*: initial;
+}
+
+@theme inline {
+  /* Named tokens */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-line: var(--line);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-backdrop: var(--backdrop);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-tint: var(--brand-tint);
+  --color-verified: var(--verified);
+  --color-verified-tint: var(--verified-tint);
+  --color-not-genuine: var(--not-genuine);
+  --color-not-genuine-tint: var(--not-genuine-tint);
+  --color-revoked: var(--revoked);
+  --color-revoked-tint: var(--revoked-tint);
+  --color-expired: var(--expired);
+  --color-expired-tint: var(--expired-tint);
+
+  /* shadcn semantic names, pointing at the tokens */
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--surface);
+  --color-secondary: var(--canvas);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--canvas);
+  --color-muted-foreground: var(--slate);
+  --color-accent: var(--brand-tint);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--not-genuine);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--brand);
+
+  /* Type: Inter UI, Space Grotesk headings, Fraunces certificate, mono IDs */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Scale 12 / 14 / 16 / 20 / 24 / 32 / 48 */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.3;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 1.2;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.08;
+
+  /* Radius: rounded-lg 10 controls, rounded-xl 16 cards, rounded-2xl 24 hero */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: var(--radius-control);
+  --radius-xl: var(--radius-card);
+  --radius-2xl: var(--radius-hero);
+
+  /* One shadow level everywhere */
+  --shadow-sm: var(--shadow-raised);
+  --shadow-md: var(--shadow-raised);
+  --shadow-lg: var(--shadow-raised);
+
+  --ease-out: var(--motion-ease);
+  --container-content: var(--content-max);
+
+  --animate-rise-in: rise-in var(--duration-slow) var(--motion-ease) both;
+  --animate-tick-in: tick-in var(--duration-base) var(--motion-ease) both;
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes tick-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+:root {
+  /* shadcn reads these few directly (sonner, radius maths) */
+  --radius: var(--radius-control);
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --border: var(--line);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-feature-settings: "cv11", "ss01";
+  }
+  body {
+    @apply bg-background text-foreground text-base;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight text-balance;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* lucide icons at 1.5 px stroke everywhere, shadcn included */
+  svg.lucide {
+    stroke-width: 1.5;
+  }
+  ::selection {
+    @apply bg-brand-tint text-ink;
+  }
+}
+
+/* 44 px touch targets on touch screens without changing the shadcn sources */
+@media (pointer: coarse) {
+  [data-slot="button"], [data-slot="input"], [data-slot="select-trigger"], [data-slot="toggle-group-item"] {
+    min-height: 44px;
+  }
+  [data-slot="button"][class*="size-"] { min-width: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
