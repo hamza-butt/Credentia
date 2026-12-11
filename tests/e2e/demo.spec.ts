@@ -38,21 +38,21 @@ test("2. UPT issues the sample certificate to Lena, who gets an invite email", a
   await expect(page.getByRole("link", { name: "Create my account" })).toBeVisible();
 });
 
-test("3. Anna checks a downloaded copy, then shares the MSc and the experience letter with XYZ GmbH", async ({ page }) => {
-  await signInFromHome(page, "Sign in as Anna", /\/me$/);
-  const msc = page.locator("article").filter({ has: page.getByRole("heading", { name: "MSc Software Engineering", exact: true }) });
+test("3. Hamza checks a downloaded copy, then shares the MSc and the experience letter with XYZ GmbH", async ({ page }) => {
+  await signInFromHome(page, "Sign in as Hamza", /\/me$/);
+  const msc = page.locator("article").filter({ has: page.getByRole("heading", { name: "MSc Global Software Development", exact: true }) });
   await expect(msc.getByText("Verified", { exact: true })).toBeVisible();
-  await expect(page.locator("article", { hasText: "Nova Software SRL" })).toBeVisible();
+  await expect(page.locator("article", { hasText: "Deutsche Bank AG" })).toBeVisible();
 
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download copy of MSc Software Engineering" }).click();
+  await page.getByRole("button", { name: "Download copy of MSc Global Software Development" }).click();
   const copy = await readFile(await (await download).path());
   await page.goto("/check");
   await page.getByTestId("check-input").setInputFiles({ name: "msc-copy.pdf", mimeType: "application/pdf", buffer: copy });
   await expect(page.getByRole("region", { name: "Result: Verified" })).toBeVisible();
 
   await page.goto("/me");
-  await page.getByRole("checkbox", { name: "Select MSc Software Engineering" }).click();
+  await page.getByRole("checkbox", { name: "Select MSc Global Software Development" }).click();
   await page.getByRole("checkbox", { name: /^Select Experience letter/ }).click();
   await page.getByRole("region", { name: "Selection" }).getByRole("button", { name: "Generate URL" }).click();
   const dialog = page.getByRole("dialog");
@@ -66,8 +66,8 @@ test("3. Anna checks a downloaded copy, then shares the MSc and the experience l
 test("4. XYZ GmbH opens the URL without an account: both verified, pages visible, nothing to download", async ({ browser }) => {
   const company = await browser.newPage();
   await company.goto(shareUrl);
-  await expect(company.getByRole("heading", { name: "Shared with XYZ GmbH by Anna Schmidt" })).toBeVisible();
-  for (const tab of [/MSc Software Engineering/, /Experience letter/]) {
+  await expect(company.getByRole("heading", { name: "Shared with XYZ GmbH by Hamza Butt" })).toBeVisible();
+  for (const tab of [/MSc Global Software Development/, /Experience letter/]) {
     await company.getByRole("tab", { name: tab }).click();
     const panel = company.getByRole("tabpanel");
     await expect(panel.getByRole("region", { name: "Result: Verified" })).toBeVisible();
@@ -78,9 +78,9 @@ test("4. XYZ GmbH opens the URL without an account: both verified, pages visible
   await company.close();
 });
 
-test("5. UPT revokes the MSc: the URL shows it revoked, the experience letter stays verified", async ({ page, browser }) => {
-  await signInFromHome(page, "Sign in as UPT", /\/org$/);
-  const id = "CRED-UPT-MSC-2026-0087";
+test("5. Hochschule Fulda revokes the MSc: the URL shows it revoked, the experience letter stays verified", async ({ page, browser }) => {
+  await signInFromHome(page, "Sign in as Hochschule Fulda", /\/org$/);
+  const id = "CRED-HSFU-MSC-2026-0087";
   await page.locator(`tr[data-credential="${id}"]`).getByRole("button", { name: `Actions for ${id}` }).click();
   await page.getByRole("menuitem", { name: "Revoke" }).click();
   await page.getByRole("button", { name: "Revoke document" }).click();
@@ -110,5 +110,5 @@ test("the home page's company card opens the demo URL the seed sent", async ({ p
   await page.goto("/");
   await page.getByRole("link", { name: "Open the URL" }).click();
   await expect(page).toHaveURL(/\/s\/[A-Za-z0-9_-]{43}$/);
-  await expect(page.getByRole("heading", { name: "Shared with XYZ GmbH by Anna Schmidt" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Shared with XYZ GmbH by Hamza Butt" })).toBeVisible();
 });

@@ -54,7 +54,7 @@ const statusPairs: { name: string; text: string; tint: string; ratio: string }[]
 
 const typeScale = [
   { cls: "text-3xl", px: 48, sample: "Provable in one scan" },
-  { cls: "text-2xl", px: 32, sample: "Welcome back, Anna" },
+  { cls: "text-2xl", px: 32, sample: "Welcome back, Hamza" },
   { cls: "text-xl", px: 24, sample: "Issue a document" },
   { cls: "text-lg", px: 20, sample: "Credentials" },
   { cls: "text-base", px: 16, sample: "The shared URL is the official proof." },
@@ -97,22 +97,22 @@ const banners: { result: Result; sentence: string; checks: CheckItem[] }[] = [
   },
   {
     result: "expired",
-    sentence: "This link stopped working on 17 December 2026. Ask Anna Schmidt for a new one.",
+    sentence: "This link stopped working on 17 December 2026. Ask Hamza Butt for a new one.",
     checks: [],
   },
   {
     result: "cancelled",
-    sentence: "Anna Schmidt stopped sharing these documents with XYZ GmbH. Ask Anna Schmidt for a new URL if you still need them.",
+    sentence: "Hamza Butt stopped sharing these documents with XYZ GmbH. Ask Hamza Butt for a new URL if you still need them.",
     checks: [],
   },
 ];
 
 const certificate = {
-  organisation: "Politehnica University of Timișoara",
-  title: "MSc Software Engineering",
-  holder: "Anna Schmidt",
+  organisation: "Hochschule Fulda",
+  title: "MSc Global Software Development",
+  holder: "Hamza Butt",
   issuedOn: "2026-07-03T12:00:00Z",
-  credentialId: "CRED-UPT-MSC-2026-0087",
+  credentialId: "CRED-HSFU-MSC-2026-0087",
 };
 
 export default function DesignPage() {
@@ -174,10 +174,10 @@ export default function DesignPage() {
             ))}
           </ol>
           <div className="grid content-start gap-4 rounded-xl border border-line bg-paper p-6">
-            <p className="text-xs font-medium tracking-[0.08em] text-slate uppercase">Politehnica University of Timișoara</p>
-            <p className="font-serif text-2xl text-ink">MSc Software Engineering</p>
-            <p className="font-serif text-lg text-slate italic">Anna Schmidt</p>
-            <p className="font-mono text-sm text-slate">CRED-UPT-MSC-2026-0087</p>
+            <p className="text-xs font-medium tracking-[0.08em] text-slate uppercase">Hochschule Fulda</p>
+            <p className="font-serif text-2xl text-ink">MSc Global Software Development</p>
+            <p className="font-serif text-lg text-slate italic">Hamza Butt</p>
+            <p className="font-mono text-sm text-slate">CRED-HSFU-MSC-2026-0087</p>
           </div>
         </div>
       </Section>
@@ -230,9 +230,9 @@ export default function DesignPage() {
           <CertificateCard {...certificate} />
           <CertificateCard
             {...certificate}
-            title="BSc Computer Science"
-            issuedOn="2024-07-05T12:00:00Z"
-            credentialId="CRED-UPT-BSC-2024-0412"
+            title="German Language Certificate, Level B1"
+            issuedOn="2025-09-12T12:00:00Z"
+            credentialId="CRED-HSFU-CERT-2025-0215"
             footer={
               <>
                 <StatusBadge status="verified" />
@@ -261,9 +261,9 @@ export default function DesignPage() {
       <Section title="My documents" description="Select cards for one URL, or share or download a single document. Revoked documents cannot be shared.">
         <MyDocuments
           documents={[
-            { id: "CRED-UPT-MSC-2026-0087", title: "MSc Software Engineering", holderName: "Anna Schmidt", issuedAt: "2026-07-03T12:00:00Z", status: "valid", organisation: "Politehnica University of Timișoara" },
-            { id: "CRED-NOVA-EXP-2026-0007", title: "Experience letter, Junior Software Engineer", holderName: "Anna Schmidt", issuedAt: "2026-09-30T12:00:00Z", status: "valid", organisation: "Nova Software SRL" },
-            { id: "CRED-UPT-HACK-2026-1044", title: "Participant, E³UDRES² Hackathon 2026", holderName: "Anna Schmidt", issuedAt: "2026-12-10T12:00:00Z", status: "revoked", organisation: "Politehnica University of Timișoara" },
+            { id: "CRED-HSFU-MSC-2026-0087", title: "MSc Global Software Development", holderName: "Hamza Butt", issuedAt: "2026-07-03T12:00:00Z", status: "valid", organisation: "Hochschule Fulda" },
+            { id: "CRED-DB-EXP-2026-0007", title: "Experience letter, Junior Software Engineer", holderName: "Hamza Butt", issuedAt: "2026-09-30T12:00:00Z", status: "valid", organisation: "Deutsche Bank AG" },
+            { id: "CRED-UPT-HACK-2026-1044", title: "Participant, E³UDRES² Hackathon 2026", holderName: "Hamza Butt", issuedAt: "2026-12-10T12:00:00Z", status: "revoked", organisation: "Politehnica University of Timișoara" },
           ]}
         />
       </Section>
@@ -272,9 +272,9 @@ export default function DesignPage() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
           <SharesList
             shares={[
-              { id: "SHR-XYZ-7F3A", recipient: "XYZ GmbH", state: "active", timeLeft: "1 day 6 h", expiresAt: "2026-12-12T07:00:00Z", openCount: 3, lastOpenedAt: "2026-12-10T14:20:00Z", documents: [{ id: "a", title: "MSc Software Engineering" }, { id: "b", title: "Experience letter" }] },
-              { id: "SHR-ACM-0B12", recipient: "Acme Romania", state: "expired", timeLeft: "", expiresAt: "2026-12-01T07:00:00Z", openCount: 1, lastOpenedAt: "2026-11-30T09:05:00Z", documents: [{ id: "c", title: "BSc Computer Science" }] },
-              { id: "SHR-BLU-44C0", recipient: "Blue Labs", state: "cancelled", timeLeft: "", expiresAt: "2026-12-20T07:00:00Z", openCount: 0, lastOpenedAt: null, documents: [{ id: "a", title: "MSc Software Engineering" }] },
+              { id: "SHR-XYZ-7F3A", recipient: "XYZ GmbH", state: "active", timeLeft: "1 day 6 h", expiresAt: "2026-12-12T07:00:00Z", openCount: 3, lastOpenedAt: "2026-12-10T14:20:00Z", documents: [{ id: "a", title: "MSc Global Software Development" }, { id: "b", title: "Experience letter" }] },
+              { id: "SHR-ACM-0B12", recipient: "Acme Romania", state: "expired", timeLeft: "", expiresAt: "2026-12-01T07:00:00Z", openCount: 1, lastOpenedAt: "2026-11-30T09:05:00Z", documents: [{ id: "c", title: "German Language Certificate, Level B1" }] },
+              { id: "SHR-BLU-44C0", recipient: "Blue Labs", state: "cancelled", timeLeft: "", expiresAt: "2026-12-20T07:00:00Z", openCount: 0, lastOpenedAt: null, documents: [{ id: "a", title: "MSc Global Software Development" }] },
             ]}
           />
           <QrCode value="http://localhost:3000/s/demo-token-for-the-design-page" label="Sample QR code" className="mx-auto size-44 rounded-lg border border-line p-2" />
@@ -302,7 +302,7 @@ export default function DesignPage() {
 
       <Section title="IDs and fingerprints" description="Monospace, shortened in the middle, with a copy button.">
         <div className="grid max-w-md gap-3">
-          <CopyValue value="CRED-UPT-MSC-2026-0087" label="Credential ID" />
+          <CopyValue value="CRED-HSFU-MSC-2026-0087" label="Credential ID" />
           <CopyValue value="9e07a1d4c2f88b31e5a7d9c0f2b6e4a8d1c3f5e7a9b0c2d4e6f8a1b3c5d7e9f1c3f2" label="Fingerprint" shorten />
         </div>
       </Section>
@@ -329,7 +329,7 @@ export default function DesignPage() {
           <EmptyState
             icon={Inbox}
             title="No documents yet"
-            description="When an organisation issues a document to anna.schmidt@gmail.demo, it appears here."
+            description="When an organisation issues a document to hamza.butt@gmail.demo, it appears here."
           />
           <EmptyState
             tone="error"

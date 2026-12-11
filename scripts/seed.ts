@@ -12,7 +12,8 @@ import { formatDate } from "@/lib/format";
 import { certificatePdf, letterPdf, tamperTitleLine } from "./lib/demo-pdfs";
 
 const UPT = "Politehnica University of Timișoara";
-const NOVA = "Nova Software SRL";
+const FULDA = "Hochschule Fulda";
+const BANK = "Deutsche Bank AG";
 
 const users = DEMO_ACCOUNTS;
 
@@ -38,14 +39,18 @@ async function main() {
   const register = (userId: string, type: "university" | "company" | "training_provider", name: string, domain: string, contactEmail: string) =>
     c.registerOrganisation({ userId, type, name, domain, contactEmail });
   const upt = await register(ids.upt, "university", UPT, "upt.ro", users.upt.email);
-  const nova = await register(ids.nova, "company", NOVA, "novasoftware.ro", users.nova.email);
+  const fulda = await register(ids.fulda, "university", FULDA, "hs-fulda.de", users.fulda.email);
+  const bank = await register(ids.bank, "company", BANK, "db.com", users.bank.email);
   await register(ids.academy, "training_provider", "Timișoara Coding Academy", "codingacademy.ro", users.academy.email);
   await c.approveOrganisation({ actorUserId: ids.trust, organisationId: upt.organisation.id });
-  await c.approveOrganisation({ actorUserId: ids.trust, organisationId: nova.organisation.id });
+  await c.approveOrganisation({ actorUserId: ids.trust, organisationId: fulda.organisation.id });
+  await c.approveOrganisation({ actorUserId: ids.trust, organisationId: bank.organisation.id });
 
   step("Issuing documents");
   const uptCertificate = (title: string, holder: string, issuedAt: Date, credentialId: string, signatories: [string, string]) =>
     certificatePdf({ organisation: UPT, title, holder, placeAndDate: `Timișoara, ${formatDate(issuedAt)}`, credentialId, signatories, monogram: "UPT" });
+  const fuldaCertificate = (title: string, issuedAt: Date, credentialId: string) =>
+    certificatePdf({ organisation: FULDA, title, holder: "Hamza Butt", placeAndDate: `Fulda, ${formatDate(issuedAt)}`, credentialId, signatories: ["The President", "The Dean"], monogram: "HSF" });
 
   const issue = async (
     actor: string,
@@ -69,37 +74,37 @@ async function main() {
     return result;
   };
 
-  const bscDate = new Date("2024-07-05T10:00:00Z");
-  await issue(ids.upt, await uptCertificate("Bachelor of Science, Computer Science", "Anna Schmidt", bscDate, "CRED-UPT-BSC-2024-0412", ["The Rector", "The Dean"]), users.anna, "BSc Computer Science", "degree", "CRED-UPT-BSC-2024-0412", bscDate);
+  const germanDate = new Date("2025-09-12T10:00:00Z");
+  await issue(ids.fulda, await fuldaCertificate("German Language Certificate, Level B1 (CEFR)", germanDate, "CRED-HSFU-CERT-2025-0215"), users.hamza, "German Language Certificate, Level B1", "certificate", "CRED-HSFU-CERT-2025-0215", germanDate);
 
   const mscDate = new Date("2026-07-03T10:00:00Z");
-  const msc = await issue(ids.upt, await uptCertificate("Master of Science, Software Engineering", "Anna Schmidt", mscDate, "CRED-UPT-MSC-2026-0087", ["The Rector", "The Dean"]), users.anna, "MSc Software Engineering", "degree", "CRED-UPT-MSC-2026-0087", mscDate);
+  const msc = await issue(ids.fulda, await fuldaCertificate("Master of Science, Global Software Development", mscDate, "CRED-HSFU-MSC-2026-0087"), users.hamza, "MSc Global Software Development", "degree", "CRED-HSFU-MSC-2026-0087", mscDate);
 
   // Decision: issued on the day the seed runs, never in the future.
-  const hackathon = await issue(ids.upt, await uptCertificate("Winner (team), E³UDRES² Hackathon 2026", "Anna Schmidt", today, "CRED-UPT-HACK-2026-1043", ["Organising Committee", "Jury Chair"]), users.anna, "Winner (team), E³UDRES² Hackathon 2026", "award", "CRED-UPT-HACK-2026-1043", today);
+  const hackathon = await issue(ids.upt, await uptCertificate("Winner (team), E³UDRES² Hackathon 2026", "Hamza Butt", today, "CRED-UPT-HACK-2026-1043", ["Organising Committee", "Jury Chair"]), users.hamza, "Winner (team), E³UDRES² Hackathon 2026", "award", "CRED-UPT-HACK-2026-1043", today);
 
   const letterDate = new Date("2026-09-30T10:00:00Z");
   const letter = await issue(
-    ids.nova,
+    ids.bank,
     await letterPdf({
-      organisation: NOVA,
-      address: "Strada Paris 2A, 300003 Timișoara, Romania  ·  novasoftware.ro",
-      date: `Timișoara, ${formatDate(letterDate)}`,
+      organisation: BANK,
+      address: "Taunusanlage 12, 60325 Frankfurt am Main, Germany  ·  db.com",
+      date: `Frankfurt am Main, ${formatDate(letterDate)}`,
       heading: "Experience letter",
       paragraphs: [
         "To whom it may concern,",
-        "We confirm that Anna Schmidt worked at Nova Software SRL as a Junior Software Engineer from March 2025 to September 2026.",
-        "Anna built and maintained services for our document platform in TypeScript and Go, took part in code reviews and on-call duty, and mentored two interns. She was a reliable, careful engineer and a pleasure to work with.",
-        "We recommend her without reservation.",
+        "We confirm that Hamza Butt worked at Deutsche Bank AG in Frankfurt am Main as a Junior Software Engineer from March 2025 to September 2026.",
+        "Hamza built and maintained services for our internal document platform, took part in code reviews and on-call duty, and mentored two interns. Hamza was a reliable, careful engineer and a pleasure to work with.",
+        "We recommend Hamza without reservation.",
       ],
-      signatory: "Ioana Marin",
-      role: "Head of People, Nova Software SRL",
-      credentialId: "CRED-NOVA-EXP-2026-0007",
+      signatory: "Human Resources",
+      role: "Deutsche Bank AG, Frankfurt am Main",
+      credentialId: "CRED-DB-EXP-2026-0007",
     }),
-    users.anna,
+    users.hamza,
     "Experience letter, Junior Software Engineer",
     "experience_letter",
-    "CRED-NOVA-EXP-2026-0007",
+    "CRED-DB-EXP-2026-0007",
     letterDate,
   );
 
@@ -109,8 +114,8 @@ async function main() {
 
   step("Creating the demo share for XYZ GmbH");
   const share = await c.createShare({
-    actorUserId: ids.anna,
-    actorEmail: users.anna.email,
+    actorUserId: ids.hamza,
+    actorEmail: users.hamza.email,
     credentialIds: [msc.credential.id, letter.credential.id],
     recipient: "XYZ GmbH",
     expiresInDays: 2,
@@ -118,8 +123,8 @@ async function main() {
   // The home page's company card opens the newest link sent to this address.
   await deps.email.send({
     to: DEMO_COMPANY_EMAIL,
-    subject: "Anna Schmidt shared 2 documents with you",
-    body: "Anna Schmidt shared MSc Software Engineering (Politehnica University of Timișoara) and Experience letter, Junior Software Engineer (Nova Software SRL) with XYZ GmbH. The link works for 2 days and is view only.",
+    subject: "Hamza Butt shared 2 documents with you",
+    body: "Hamza Butt shared MSc Global Software Development (Hochschule Fulda) and Experience letter, Junior Software Engineer (Deutsche Bank AG) with XYZ GmbH. The link works for 2 days and is view only.",
     link: share.url,
   });
 
@@ -144,11 +149,11 @@ async function main() {
   step("Checking what was written");
   const { data: ledgerRows } = must(await db.from("ledger").select().order("seq"));
   const chain = verifyChain(deps.hasher, ledgerRows!.map(toLedgerRecord));
-  const uptKey = (await deps.organisations.findById(upt.organisation.id))!.publicJwk!;
+  const fuldaKey = (await deps.organisations.findById(fulda.organisation.id))!.publicJwk!;
   const mscSignatureOk = await deps.verifier.verify(
     msc.credential.signature,
-    uptKey,
-    signedPayload({ credentialId: msc.credential.id, fingerprint: msc.credential.fingerprint, organisationDid: "did:web:upt.ro", issuedAt: msc.credential.issuedAt }),
+    fuldaKey,
+    signedPayload({ credentialId: msc.credential.id, fingerprint: msc.credential.fingerprint, organisationDid: "did:web:hs-fulda.de", issuedAt: msc.credential.issuedAt }),
   );
   const tamperedDiffers = deps.hasher.sha256Hex(tampered) !== hackathon.credential.fingerprint;
   console.log(`  ledger: ${ledgerRows!.length} records, chain ${chain.intact ? "intact" : "BROKEN"}`);

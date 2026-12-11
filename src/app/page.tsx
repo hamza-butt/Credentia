@@ -86,8 +86,8 @@ async function Roles() {
 
 function RolesSkeleton() {
   return (
-    <div aria-hidden className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {Array.from({ length: 5 }, (_, i) => (
+    <div aria-hidden className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 6 }, (_, i) => (
         <Skeleton key={i} className="h-64 rounded-xl" />
       ))}
     </div>
@@ -101,11 +101,11 @@ function CertificateStack() {
       <div aria-hidden className="absolute inset-x-4 inset-y-6 -rotate-6 rounded-xl border border-line bg-paper" />
       <div aria-hidden className="absolute inset-x-2 inset-y-6 rotate-3 rounded-xl border border-line bg-paper" />
       <CertificateCard
-        organisation="Politehnica University of Timișoara"
-        title="MSc Software Engineering"
-        holder="Anna Schmidt"
+        organisation="Hochschule Fulda"
+        title="MSc Global Software Development"
+        holder="Hamza Butt"
         issuedOn="2026-07-03T12:00:00Z"
-        credentialId="CRED-UPT-MSC-2026-0087"
+        credentialId="CRED-HSFU-MSC-2026-0087"
         className="relative shadow-md"
         footer={
           <>

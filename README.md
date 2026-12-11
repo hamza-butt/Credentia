@@ -39,10 +39,11 @@ npm run dev               # http://localhost:3000
 | Role | Email | Password |
 |---|---|---|
 | Trust authority | `trust@credentia.demo` | `Demo-Trust-2026!` |
+| University (Hochschule Fulda, verified) | `registrar@hs-fulda.demo` | `Demo-Fulda-2026!` |
 | University (UPT, verified) | `registrar@upt.demo` | `Demo-UPT-2026!` |
-| Company issuer (Nova Software, verified) | `hr@nova.demo` | `Demo-Nova-2026!` |
+| Company issuer (Deutsche Bank, verified) | `hr@deutschebank.demo` | `Demo-Bank-2026!` |
 | Training provider (Coding Academy, pending) | `office@academy.demo` | `Demo-Academy-2026!` |
-| User (Anna Schmidt) | `anna.schmidt@gmail.demo` | `Demo-Anna-2026!` |
+| Student (Hamza Butt) | `hamza.butt@gmail.demo` | `Demo-Hamza-2026!` |
 | Second holder (Max Weber) | `max.weber@gmail.demo` | `Demo-Max-2026!` |
 
 You don't need the passwords for the demo: the home page and `/login` have one-click buttons for each role. The
@@ -60,13 +61,14 @@ Run `npm run seed` just before the pitch, so the demo starts from a clean state.
    - Enter `lena.popescu@gmail.demo`, name Lena Popescu, a title, and type Certificate.
    - Click **Issue document**, check the email in the dialog, and click **Issue**. Watch it stamp, sign, encrypt and deliver.
    - Lena has no account yet: the outbox shows her invitation.
-3. **User shares (40 s).** Sign in as Anna. Her documents from UPT and Nova Software are together, all Verified.
+3. **Student shares (40 s).** Sign in as Hamza. The German B1 certificate and MSc from Hochschule Fulda, the hackathon
+   certificate from UPT and the experience letter from Deutsche Bank are together, all Verified.
    - Tick the MSc and the experience letter, click **Generate URL**, and enter `XYZ GmbH` for 2 days.
    - The URL, its QR code and the expiry appear. Copy the URL.
 4. **Company verifies (40 s).** Open the URL in a private window, or on a phone by scanning the QR code.
    - Both documents show **Verified** with four passed checks and the view-only pages.
    - The pages carry the watermark "Shared with XYZ GmbH · date · view only". There is no download and no print.
-5. **Revocation (20 s).** Sign in as UPT and revoke the MSc from its row menu. Reload the company's URL: the MSc now
+5. **Revocation (20 s).** Sign in as Hochschule Fulda and revoke the MSc from its row menu. Reload the company's URL: the MSc now
    says **Revoked**, and the experience letter stays Verified.
 6. **Anyone checks a file (20 s).** Open **Check a document**.
    - Drop `public/demo/tampered-certificate.pdf` ("Winner (team)" was edited to "Winner (solo)"): **Not genuine**.

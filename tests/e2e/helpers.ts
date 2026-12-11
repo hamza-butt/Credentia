@@ -2,10 +2,11 @@ import { expect, type Page } from "@playwright/test";
 
 export const roles = {
   trust: "Trust authority",
-  upt: "University",
-  nova: "Company issuer",
+  upt: "Politehnica University",
+  fulda: "Hochschule Fulda",
+  bank: "Company issuer",
   academy: "Training provider",
-  anna: "Document holder",
+  hamza: "Student",
 } as const;
 
 /** Signs in with the demo button on /login and waits for the landing page. */

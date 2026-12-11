@@ -33,7 +33,7 @@ export async function checkFile(deps: Deps, input: { sha256: string }): Promise<
 /** Check by certificate ID, as the QR code in the verification tag does. No file is involved, so check 3 is not run. */
 export async function checkId(deps: Deps, input: { credentialId: string }): Promise<CheckOutcome> {
   const id = input.credentialId.trim().toUpperCase();
-  if (!id || id.length > 64) throw new InvalidInput("Enter a certificate ID such as CRED-UPT-MSC-2026-0087.");
+  if (!id || id.length > 64) throw new InvalidInput("Enter a certificate ID such as CRED-HSFU-MSC-2026-0087.");
   const credential = await deps.credentials.findById(id);
   if (!credential) return { found: false };
   return outcome(credential, await verifyCredential(deps, credential, null));

@@ -66,11 +66,11 @@ export function ControlsDemo() {
         <div className="grid max-w-xl gap-5 sm:grid-cols-2">
           <div className="grid content-start gap-2">
             <Label htmlFor="demo-email">Recipient email</Label>
-            <Input id="demo-email" type="email" placeholder="e.g. anna.schmidt@gmail.demo" className="h-10" />
+            <Input id="demo-email" type="email" placeholder="e.g. hamza.butt@gmail.demo" className="h-10" />
           </div>
           <div className="grid content-start gap-2">
             <Label htmlFor="demo-email-bad">Recipient email (error)</Label>
-            <Input id="demo-email-bad" defaultValue="anna.schmidt@gmail" aria-invalid className="h-10" />
+            <Input id="demo-email-bad" defaultValue="hamza.butt@gmail" aria-invalid className="h-10" />
             <p className="text-sm text-not-genuine">Enter a full email address, like name@example.com.</p>
           </div>
           <div className="grid content-start gap-2">
@@ -121,7 +121,7 @@ export function ControlsDemo() {
         <div className="flex flex-wrap items-start gap-6">
           <Tabs defaultValue="msc" className="max-w-full">
             <TabsList className="max-w-full justify-start overflow-x-auto">
-              <TabsTrigger value="msc">MSc Software Engineering</TabsTrigger>
+              <TabsTrigger value="msc">MSc Global Software Development</TabsTrigger>
               <TabsTrigger value="letter">Experience letter</TabsTrigger>
             </TabsList>
             <TabsContent value="msc" className="pt-3 text-sm text-slate">First document</TabsContent>
@@ -144,15 +144,15 @@ export function ControlsDemo() {
               <DialogHeader>
                 <DialogTitle className="text-lg font-semibold">Issue to</DialogTitle>
                 <DialogDescription className="font-heading text-xl break-all text-ink">
-                  anna.schmidt@gmail.demo
+                  hamza.butt@gmail.demo
                 </DialogDescription>
               </DialogHeader>
               <CertificateCard
-                organisation="Politehnica University of Timișoara"
-                title="MSc Software Engineering"
-                holder="Anna Schmidt"
+                organisation="Hochschule Fulda"
+                title="MSc Global Software Development"
+                holder="Hamza Butt"
                 issuedOn="2026-07-03T12:00:00Z"
-                credentialId="CRED-UPT-MSC-2026-0087"
+                credentialId="CRED-HSFU-MSC-2026-0087"
               />
               <DialogFooter className="-mx-6 -mb-6 p-4">
                 <DialogClose render={<Button size="lg" variant="outline" />}>Edit</DialogClose>
@@ -188,11 +188,11 @@ function SelectableCardDemo() {
   return (
     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       <CertificateCard
-        organisation="Nova Software SRL"
+        organisation="Deutsche Bank AG"
         title="Experience letter, Junior Software Engineer"
-        holder="Anna Schmidt"
+        holder="Hamza Butt"
         issuedOn="2026-09-30T12:00:00Z"
-        credentialId="CRED-NOVA-EXP-2026-0007"
+        credentialId="CRED-DB-EXP-2026-0007"
         selected={selected}
         corner={
           <Checkbox

@@ -7,10 +7,11 @@ import { cn } from "@/lib/utils";
 
 const accounts = [
   { key: "trust", role: "Trust authority", who: "Approves organisations", icon: ShieldCheck },
+  { key: "fulda", role: "University", who: "Hochschule Fulda", icon: GraduationCap },
   { key: "upt", role: "University", who: "Politehnica University of Timișoara", icon: GraduationCap },
-  { key: "nova", role: "Company issuer", who: "Nova Software SRL", icon: Building2 },
+  { key: "bank", role: "Company issuer", who: "Deutsche Bank AG", icon: Building2 },
   { key: "academy", role: "Training provider", who: "Timișoara Coding Academy, pending", icon: School },
-  { key: "anna", role: "Document holder", who: "Anna Schmidt", icon: UserRound },
+  { key: "hamza", role: "Student", who: "Hamza Butt", icon: UserRound },
 ] as const;
 
 /** One click signs in as a seeded demo account. */

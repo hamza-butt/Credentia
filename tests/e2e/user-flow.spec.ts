@@ -4,34 +4,34 @@ import { signInAs } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 
-test("Anna sees her documents from UPT and Nova Software and downloads a copy", async ({ page }) => {
-  await signInAs(page, "anna", /\/me$/);
-  await expect(page.getByRole("heading", { name: "Welcome back, Anna" })).toBeVisible();
+test("Hamza sees the documents from Hochschule Fulda and Deutsche Bank and downloads a copy", async ({ page }) => {
+  await signInAs(page, "hamza", /\/me$/);
+  await expect(page.getByRole("heading", { name: "Welcome back, Hamza" })).toBeVisible();
 
-  const msc = page.locator("article", { hasText: "MSc Software Engineering" });
+  const msc = page.locator("article", { hasText: "MSc Global Software Development" });
   const letter = page.locator("article", { hasText: "Experience letter" });
-  await expect(msc.getByText("Politehnica University of Timișoara")).toBeVisible();
-  await expect(letter.getByText("Nova Software SRL")).toBeVisible();
+  await expect(msc.getByText("Hochschule Fulda")).toBeVisible();
+  await expect(letter.getByText("Deutsche Bank AG")).toBeVisible();
   await expect(msc.getByText("Verified")).toBeVisible();
 
   const download = page.waitForEvent("download");
-  await msc.getByRole("button", { name: "Download copy of MSc Software Engineering" }).click();
+  await msc.getByRole("button", { name: "Download copy of MSc Global Software Development" }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toBe("CRED-UPT-MSC-2026-0087.pdf");
+  expect(file.suggestedFilename()).toBe("CRED-HSFU-MSC-2026-0087.pdf");
   expect((await readFile(await file.path())).subarray(0, 5).toString()).toBe("%PDF-");
 });
 
-test("Anna's session cannot download someone else's document; no session gets 401", async ({ page, request }) => {
-  expect((await request.get("/api/me/documents/CRED-UPT-MSC-2026-0087/download")).status()).toBe(401);
-  await signInAs(page, "anna", /\/me$/);
+test("Hamza's session cannot download someone else's document; no session gets 401", async ({ page, request }) => {
+  expect((await request.get("/api/me/documents/CRED-HSFU-MSC-2026-0087/download")).status()).toBe(401);
+  await signInAs(page, "hamza", /\/me$/);
   const response = await page.request.get("/api/me/documents/CRED-UPT-HACK-2026-1044/download");
   expect(response.status()).toBe(404);
   expect((await response.json()).error.code).toBe("not_found");
 });
 
-test("Anna shares the MSc and the experience letter with XYZ GmbH for 2 days, then cancels the URL", async ({ page }) => {
-  await signInAs(page, "anna", /\/me$/);
-  await page.getByRole("checkbox", { name: "Select MSc Software Engineering" }).click();
+test("Hamza shares the MSc and the experience letter with XYZ GmbH for 2 days, then cancels the URL", async ({ page }) => {
+  await signInAs(page, "hamza", /\/me$/);
+  await page.getByRole("checkbox", { name: "Select MSc Global Software Development" }).click();
   await page.getByRole("checkbox", { name: /^Select Experience letter/ }).click();
   await expect(page.getByText("2 documents selected")).toBeVisible();
   await page.getByRole("region", { name: "Selection" }).getByRole("button", { name: "Generate URL" }).click();
@@ -51,7 +51,7 @@ test("Anna shares the MSc and the experience letter with XYZ GmbH for 2 days, th
   await expect(page).toHaveURL(/\/me\/shares$/);
   const row = page.getByTestId("share-row").first();
   await expect(row.getByText("XYZ GmbH")).toBeVisible();
-  await expect(row.getByText("MSc Software Engineering")).toBeVisible();
+  await expect(row.getByText("MSc Global Software Development")).toBeVisible();
   await expect(row.getByText("Experience letter, Junior Software Engineer")).toBeVisible();
   await expect(row.getByText(/Expires in (1 day 23 h|2 days)/)).toBeVisible();
   await expect(row.getByText("Not opened yet")).toBeVisible();

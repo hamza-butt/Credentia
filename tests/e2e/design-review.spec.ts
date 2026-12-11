@@ -22,13 +22,13 @@ const pages: Shot[] = [
   { name: "trust", path: "/trust", as: "trust", landing: /\/trust$/ },
   { name: "org-dashboard", path: "/org", as: "upt", landing: /\/org$/ },
   { name: "org-pending", path: "/org", as: "academy", landing: /\/org$/ },
-  { name: "org-register", path: "/org/register", as: "anna", landing: /\/me$/ },
-  { name: "me", path: "/me", as: "anna", landing: /\/me$/ },
-  { name: "me-shares", path: "/me/shares", as: "anna", landing: /\/me$/ },
+  { name: "org-register", path: "/org/register", as: "hamza", landing: /\/me$/ },
+  { name: "me", path: "/me", as: "hamza", landing: /\/me$/ },
+  { name: "me-shares", path: "/me/shares", as: "hamza", landing: /\/me$/ },
   { name: "share", path: demoShare },
   { name: "share-unknown", path: "/s/this-is-not-a-real-token" },
   { name: "check", path: "/check" },
-  { name: "check-id", path: "/check?id=CRED-UPT-MSC-2026-0087" },
+  { name: "check-id", path: "/check?id=CRED-HSFU-MSC-2026-0087" },
 ];
 const widths = [1440, 375];
 

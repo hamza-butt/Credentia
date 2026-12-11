@@ -57,6 +57,9 @@ MVP for a live pitch at Politehnica University of Timișoara (UPT). **Full spec:
 - Phase 8: the home page's company card reads the newest `/s/` link emailed to `hr@xyz-gmbh.demo` from the outbox.
   `tests/e2e/demo.spec.ts` is the pitch script and changes data, so `design-review.spec.ts` reseeds in `beforeAll`.
   The final design screenshots are in `design-review/`.
+- Demo data (user's request): holder Hamza Butt (`hamza.butt@gmail.demo`); Hochschule Fulda (`hs-fulda.de`, IDs `CRED-HSFU-…`)
+  issues the MSc Global Software Development and German B1 certificate; UPT issues the hackathon award; Deutsche Bank AG
+  (`db.com`, `CRED-DB-…`) issues the experience letter. XYZ GmbH stays the viewing company. Fulda revokes the MSc in the demo.
 - `route()` calls `unstable_rethrow` first in its catch, so Next's build-time "this GET is dynamic" signal is not logged as a 500.
 
 ## Progress

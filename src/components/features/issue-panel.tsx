@@ -114,7 +114,7 @@ export function IssuePanel({ organisationName }: { organisationName: string }) {
               value={fields.recipientEmail}
               onChange={(e) => set("recipientEmail")(e.target.value)}
               aria-invalid={touched && !!errors.recipientEmail}
-              placeholder="e.g. anna.schmidt@gmail.demo"
+              placeholder="e.g. hamza.butt@gmail.demo"
               className="h-10"
             />
           </FormField>
@@ -122,7 +122,7 @@ export function IssuePanel({ organisationName }: { organisationName: string }) {
             <Input id="recipientName" value={fields.recipientName} onChange={(e) => set("recipientName")(e.target.value)} aria-invalid={touched && !!errors.recipientName} className="h-10" />
           </FormField>
           <FormField id="title" label="Title" error={touched ? errors.title : undefined}>
-            <Input id="title" value={fields.title} onChange={(e) => set("title")(e.target.value)} aria-invalid={touched && !!errors.title} placeholder="e.g. MSc Software Engineering" className="h-10" />
+            <Input id="title" value={fields.title} onChange={(e) => set("title")(e.target.value)} aria-invalid={touched && !!errors.title} placeholder="e.g. MSc Global Software Development" className="h-10" />
           </FormField>
           <FormField id="type" label="Type" error={touched ? errors.type : undefined}>
             <Select items={types} value={fields.type || null} onValueChange={(v) => set("type")(String(v ?? ""))}>
